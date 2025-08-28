@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ block.super }}: {{ title }}
+{% endblock title %}
+
+{% block content %}
+    <h1>Mavjud yangilik nomi</h1>
+
+    <div class="detail-meta">
+                  <span class="views">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" width="16" height="16"
+       style="vertical-align: middle; margin-right: 4px;">
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+    <circle cx="12" cy="12" r="3"></circle>
+  </svg>
+  {{ news.views }}
+</span>
+      <span>Qo‘shilgan vaqti: {{ news.created|date:"d/m/Y H:i:s" }}</span>
+      <span>Kategoriya: {{ news.category.name }}</span>
+    </div>
+
+{% if news.image %}
+    <img src="{{ news.image.url }}" alt="Yangilik rasmi" style="width:100%; max-height:400px; object-fit:cover; margin: 15px 0;" />
+{% endif %}
+
+    <p>
+        {% autoescape off %}
+      {{ news.description|linebreaks }}
+        {% endautoescape %}
+    </p>
+
+    {% if news.video %}
+    <video controls style="width: 100%; max-height: 400px; margin-top: 20px;">
+      <source src="{{ news.video.url }}" type="video/mp4" />
+      Sizning brauzeringiz video formatini qo‘llab-quvvatlamaydi.
+    </video>
+{% endif %}
+
+{% endblock content %}
